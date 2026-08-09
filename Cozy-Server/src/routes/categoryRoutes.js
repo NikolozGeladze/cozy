@@ -28,7 +28,7 @@ router.get("/:id", getCategoryById);
 router.post("/bulk", protectAdmin, bulkCreateCategories);
 router.post("/", protectAdmin, createCategory)
 router.patch("/:id", protectAdmin, updateCategory);
-router.delete("/:id", protectAdmin, deleteCategory);
 router.delete("/all", protectAdmin, deleteAllCategories);
+router.delete("/:id", protectAdmin, deleteCategory);
 
 module.exports = router;

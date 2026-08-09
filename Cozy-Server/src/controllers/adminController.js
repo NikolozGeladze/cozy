@@ -21,8 +21,14 @@ const createAdminToken = (adminId) => {
 //! -------- COOKIE OPTIONS --------
 
 const getCookieOptions = () => {
+    const clientUrl = process.env.CLIENT_URL || "";
+
+    // In production the frontend is served over HTTPS. Detect that as well
+    // as NODE_ENV so deployed auth does not silently fall back to SameSite=Lax
+    // when a hosting provider does not set NODE_ENV for you.
     const isProduction =
-        process.env.NODE_ENV === "production";
+        process.env.NODE_ENV === "production" ||
+        clientUrl.startsWith("https://");
 
     return {
         httpOnly: true,
@@ -31,6 +37,7 @@ const getCookieOptions = () => {
             ? "none"
             : "lax",
         maxAge: 24 * 60 * 60 * 1000,
+        path: "/",
     };
 };
 
