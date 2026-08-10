@@ -17,9 +17,10 @@ const app = express();
 
 const PORT = process.env.PORT || 5000;
 
-//! -------- MIDDLEWARE --------
+const allowedOrigins = [process.env.CLIENT_URL,process.env.WWW_CLIENT_URL,];
 
-app.use(cors({ origin: process.env.CLIENT_URL, credentials: true, }));
+//! -------- MIDDLEWARE --------
+app.use(cors({origin: allowedOrigins,credentials: true,}));
 app.use(express.json({ limit: "10mb", }));
 app.use(express.urlencoded({ extended: true, limit: "10mb", }));
 app.use(cookieParser());
